@@ -623,14 +623,8 @@ algned to the bottom */
 	align-content: start;
 	justify-content: stretch;
 	/*escriba edit*/
-	padding-inline-start: 3px;
+	padding-inline-start: 3px; 
 }
-
-/* escriba edit
- hide icons
-*/
-button[uno-command='.uno:FontSize']
-
 
 
 .modalpopup .ui-treeview {
@@ -671,7 +665,9 @@ button[uno-command='.uno:FontSize']
 /* real tree requires spacing - inline-flex, headers require synchronized grid */
 .ui-treeview:not(.ui-treeview-tree) .ui-treeview-entry {
 	display: grid;
-	grid-template-columns: subgrid;
+	/* escriba edit - set elements left*/
+	/* grid-template-columns: subgrid; */
+	grid-template-columns: 20px 1fr;
 }
 
 .ui-treeview.ui-treeview-tree .ui-treeview-entry {

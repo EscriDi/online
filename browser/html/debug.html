@@ -22,23 +22,22 @@
     </iframe>
     <script>
 
-      /* escirba edit*/
+
+
+              /* escirba edit*/
         const params = new URLSearchParams(window.location.search);
 
-        const disableParagraph = params.get('disableParagraph');
-        const disableFont = params.get('disableFont') === 'true';
-        console.log("params: ", params)
+        //const disableParagraph = params.get('disableParagraph');
+        //const disableFont = params.get('disableFont') === 'true';
+        //console.log("params: ", params)
 
+        const profile = params.get('profile')
 
         window.customParams = {
-            disableParagraph: disableParagraph,
-            disableFont: disableFont
+          //  disableParagraph: disableParagraph,
+           // disableFont: disableFont,
+            profile:profile
         };
-
-
-
-
-
 
         /*----------------------------------------------------------*/
 
@@ -46,8 +45,7 @@
           const msg = {
             MessageId: 'Host_SetCustomConfig',
             Values: {
-              disableParagraph: disableParagraph,
-              disableFont: disableFont
+               profile:profile
             }
           };
 
@@ -56,6 +54,7 @@
             .contentWindow
             .postMessage(JSON.stringify(msg), '*');
         }
+
 
 
 

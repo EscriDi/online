@@ -1742,24 +1742,40 @@ menuDefinitions.set('CharSpacingMenu', [
 	{ id: 'space2', text: _('Very Loose'), uno: 'Spacing?Spacing:short=120' },
 ] as Array<MenuDefinition>);
 
+function getProfile(): string {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('profile') || 'default';
+}
+
+const profileA = getProfile();
+
+console.log('profile3333:', profileA);
+
+let unoPaste: any = {
+    text: _UNO('.uno:Paste', 'text'),
+    action: '.uno:Paste',
+    hint: JSDialog.ShortcutsUtil.getShortcut(
+        _UNO('.uno:Paste', 'text'),
+        '.uno:Paste',
+    ),
+};
+
+if (profileA === 'textElement') {
+    unoPaste = {};
+}
+
 menuDefinitions.set('PasteMenu', [
-	{
-		text: _UNO('.uno:Paste', 'text'),
-		action: '.uno:Paste',
-		hint: JSDialog.ShortcutsUtil.getShortcut(
-			_UNO('.uno:Paste', 'text'),
-			'.uno:Paste',
-		),
-	},
-	{
-		text: _UNO('.uno:PasteSpecial', 'text'),
-		action: '.uno:PasteSpecial',
-		hint: JSDialog.ShortcutsUtil.getShortcut(
-			_UNO('.uno:PasteSpecial', 'text'),
-			'.uno:PasteSpecial',
-		),
-	},
+    unoPaste,
+    {
+        text: _UNO('.uno:PasteSpecial', 'text'),
+        action: '.uno:PasteSpecial',
+        hint: JSDialog.ShortcutsUtil.getShortcut(
+            _UNO('.uno:PasteSpecial', 'text'),
+            '.uno:PasteSpecial',
+        ),
+    },
 ] as Array<MenuDefinition>);
+
 
 menuDefinitions.set('RecordTrackedChangesMenu', [
 	{

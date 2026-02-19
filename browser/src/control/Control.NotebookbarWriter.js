@@ -17,6 +17,7 @@
 
 var fileTabName = 'File';
 var homeTabName = 'Home';
+var escribaTabName = 'Escriba';
 var insertTabName = 'Insert';
 var layoutTabName = 'Layout';
 var reviewTabName = 'Review';
@@ -32,8 +33,7 @@ var formulaTabName = 'Formula';
 /*
 escriba edit - check url for edit parameter
 */
-let disableFont;
-let disableParagraph
+let profile
 
 window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 
@@ -41,17 +41,14 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 		
 		// URL-Parameter auslesen
 		var params = new URLSearchParams(window.location.search);
-		this._disableParagraph = params.get('disableParagraph') === 'true';
-		this._disableFont = params.get('disableFont') === 'true';
-		
-		disableFont = this._disableFont 
-		disableParagraph = this._disableParagraph 
+		profile = params.get('profile');
 		
 		// Parent initialize aufrufen
 		L.Control.Notebookbar.prototype.initialize.call(this, options);
 	},
 	
 /*-----------------------------------------------------------------------------------------------*/
+
 
 	getTabs: function() {
 		return [
@@ -60,11 +57,18 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 				'id': fileTabName + '-tab-label',
 				'name': fileTabName,
 				'accessibility': { focusBack: true, combination: 'F', de: 'D' }
-			},
+			},	
 			{
 				'text': _('Home'),
 				'id': this.HOME_TAB_ID,
 				'name': homeTabName,
+				'context': 'default|Text|DrawText',
+				'accessibility': { focusBack: true, combination: 'H', de: 'R' }
+			},
+						{
+				'text': _('Escriba'),
+				'id': this.HOME_TAB_ID,
+				'name': escribaTabName,
 				'context': 'default|Text|DrawText',
 				'accessibility': { focusBack: true, combination: 'H', de: 'R' }
 			},
@@ -146,6 +150,7 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 		return [
 			this.getFileTab(),
 			this.getHomeTab(),
+			this.getEscribaTab(),
 			this.getInsertTab(),
 			this.getLayoutTab(),
 			this.getReferencesTab(),
@@ -176,6 +181,19 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 		var hasRunMacro = window.enableMacrosExecution;
 		var hasSave = !this.map['wopi'].HideSaveOption;
 		var content = [];
+
+		let download = {
+				'id': 'downloadas:DownloadAsMenu',
+				'command': 'downloadas',
+				'class': 'unodownloadas',
+				'type': 'exportmenubutton',
+				'text': !window.ThisIsAMobileApp ? _('Download') : _('Save As'),
+				'accessibility': { focusBack: true,	combination: 'A', de: 'M' }
+			}
+
+		if(profile =="textElement"){
+			download = {}
+		}
 
 		if (hasSave) {
 			content.push({
@@ -307,8 +325,11 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 			);
 		}
 
-		if (hasPrint) {
-			content.push(
+		
+
+		if (hasPrint && profile == "textElement") {
+
+						content.push(
 			{
 				'id': 'print',
 				'type': 'bigtoolitem',
@@ -316,6 +337,10 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 				'command': '.uno:Print',
 				'accessibility': { focusBack: true,	combination: 'P', de: 'P' }
 			});
+
+	
+
+		
 		}
 
 		if (hasRunMacro) {
@@ -334,14 +359,7 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 		}
 
 		if (!hideDownload) {
-			content.push({
-				'id': 'downloadas:DownloadAsMenu',
-				'command': 'downloadas',
-				'class': 'unodownloadas',
-				'type': 'exportmenubutton',
-				'text': !window.ThisIsAMobileApp ? _('Download') : _('Save As'),
-				'accessibility': { focusBack: true,	combination: 'A', de: 'M' }
-			});
+			content.push(download);
 		}
 
 		content.push( { 'id': 'file-downloadas-break', 'type': 'separator', 'orientation': 'vertical' } );
@@ -362,32 +380,43 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 			});
 		}
 
-		content.push(
-			{
-				'type': 'container',
-				'children': [
-					{
-						'id': 'properties',
-						'type': 'bigtoolitem',
-						'text': _('Properties'),
-						'command': '.uno:SetDocumentProperties',
-						'accessibility': { focusBack: true,	combination: 'FP', de: 'I' }
-					}
-				]
-		});
+		if(profile == "textElement"){
+				// do nothing
+				}else{
+					content.push(
+						{
+							'type': 'container',
+							'children': [
+								{
+									'id': 'properties',
+									'type': 'bigtoolitem',
+									'text': _('Properties'),
+									'command': '.uno:SetDocumentProperties',
+									'accessibility': { focusBack: true,	combination: 'FP', de: 'I' }
+								}
+							]
+					});
+		}
+
+
 		if (window.documentSigningEnabled) {
+			if(profile == "textElement"){
+						// do nothing
+			}else{
 			content.push({
-				'type': 'container',
-				'children': [
-					{
-						'id': 'signature',
-						'type': 'bigtoolitem',
-						'text': _('Signature'),
-						'command': '.uno:Signature',
-						'accessibility': { focusBack: true, combination: 'SN' }
-					}
-				]
-			});
+							'type': 'container',
+							'children': [
+								{
+									'id': 'signature',
+									'type': 'bigtoolitem',
+									'text': _('Signature'),
+									'command': '.uno:Signature',
+									'accessibility': { focusBack: true, combination: 'SN' }
+								}
+							]
+						});
+			}
+			
 		}
 
 		if (this._map['wopi']._supportsRename() && this._map['wopi'].UserCanRename) {
@@ -447,9 +476,9 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 		var hasAccessibilityCheck = this.map.getDocType() === 'text';
 		var hasAbout = window.L.DomUtil.get('about-dialog') !== null;
 		var hasServerAudit = this.getHiddenItems() ? !this.getHiddenItems().includes('server-audit') : true;
+		
 
-		var content = [
-				{
+		let forum = 	{
 					'type': 'toolbox',
 					'children': [
 						{
@@ -460,7 +489,46 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 							'accessibility': { focusBack: true, combination: 'C', de: null }
 						}
 					]
-				},
+				}
+				let reportIssue = 	{
+					'type': 'toolbox',
+					'children': [
+						{
+							'id': 'report-an-issue',
+							'type': 'bigtoolitem',
+							'text': _('Report an issue'),
+							'command': '.uno:ReportIssue',
+							'accessibility': { focusBack: true, combination: 'K', de: null }
+						},
+					]
+				}
+
+				let reportIssueBreak = { 'type': 'separator', 'id': 'help-reportissue-break', 'orientation': 'vertical' }
+
+				let serverAudit = 	{
+					'id': 'server-audit',
+					'type': 'bigcustomtoolitem',
+					'text': _('Server audit'),
+					'command': 'serveraudit',
+					'accessibility': { focusBack: false, combination: 'SA', de: null }
+				} 
+
+				let serverAuditBreak = {
+				'id': 'help-serveraudit-break',
+				'type': 'separator',
+				'orientation': 'vertical'
+				} 
+
+		if(profile == "textElement"){
+			forum = {}
+			reportIssue = {}
+			reportIssueBreak = {}
+			serverAudit = {}
+			serverAuditBreak = {}
+		}
+
+		var content = [
+			forum,
 				{
 					'type': 'toolbox',
 					'children': [
@@ -510,32 +578,11 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 						'orientation': 'vertical'
 					} : {},
 				hasServerAudit ?
-				{
-					'id': 'server-audit',
-					'type': 'bigcustomtoolitem',
-					'text': _('Server audit'),
-					'command': 'serveraudit',
-					'accessibility': { focusBack: false, combination: 'SA', de: null }
-				} : {},
+				serverAudit: {},
 				hasServerAudit ?
-				{
-				'id': 'help-serveraudit-break',
-				'type': 'separator',
-				'orientation': 'vertical'
-				} : {},
-				{
-					'type': 'toolbox',
-					'children': [
-						{
-							'id': 'report-an-issue',
-							'type': 'bigtoolitem',
-							'text': _('Report an issue'),
-							'command': '.uno:ReportIssue',
-							'accessibility': { focusBack: true, combination: 'K', de: null }
-						},
-					]
-				},
-				{ 'type': 'separator', 'id': 'help-reportissue-break', 'orientation': 'vertical' },
+				serverAuditBreak: {},
+				reportIssue,
+				reportIssueBreak,
 				hasLatestUpdates ?
 					{
 						'type': 'toolbox',
@@ -585,280 +632,132 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 		/* escriba edit
 		hide and show icons for editing
 		*/
-		let homeFontV1 = 			{
-				'type': 'overflowgroup',
-				'id': 'home-font',
-				'name': _('Font'),
-				'more': {
-					'command':'.uno:FontDialog',
-					'accessibility': { focusBack: true,	combination: 'MF', de: null },
-				},
-				'accessibility': { focusBack: false,	combination: 'FF',	de: null },
-				'children': [
+		
+		let verticalBreak = { type: 'separator', id: 'home-fontcombobox-break', orientation: 'vertical' };
+
+		let homeFont = 			{
+		'type': 'overflowgroup',
+		'id': 'home-font',
+		'name': _('Font'),
+		'more': {
+			'command':'.uno:FontDialog',
+			'accessibility': { focusBack: true,	combination: 'MF', de: null },
+		},
+		'accessibility': { focusBack: false,	combination: 'FF',	de: null },
+		'children': [
+	{
+		'type': 'container',
+		'children': [
 			{
 				'type': 'container',
 				'children': [
 					{
-						'type': 'container',
-						'children': [
-							{
-								'id': 'fontnamecombobox',
-								'type': 'combobox',
-								'text': 'Carlito',
-								'entries': [
-									'Carlito'
-								],
-								'selectedCount': '1',
-								'selectedEntries': [
-									'0'
-								],
-								'command': '.uno:CharFontName',
-								'accessibility': { focusBack: false,	combination: 'FF',	de: null }
-							},
-							{
-								'id': 'fontsizecombobox',
-								'type': 'combobox',
-								'text': '12 pt',
-								'entries': [
-									'12 pt'
-								],
-								'selectedCount': '1',
-								'selectedEntries': [
-									'0'
-								],
-								'command': '.uno:FontHeight',
-								'accessibility': { focusBack: false,	combination: 'FS',	de: null }
-							},
-							{
-								'id': 'home-grow',
-								'type': 'toolitem',
-								'text': _UNO('.uno:Grow'),
-								'command': '.uno:Grow',
-								'accessibility': { focusBack: true, 	combination: 'FG',	de: 'SV' }
-							},
-							{
-								'id': 'home-shrink',
-								'type': 'toolitem',
-								'text': _UNO('.uno:Shrink'),
-								'command': '.uno:Shrink',
-								'accessibility': { focusBack: true, 	combination: 'FK',	de: 'J' }
-							}
+						'id': 'fontnamecombobox',
+						'type': 'combobox',
+						'text': 'Carlito',
+						'entries': [
+							'Carlito'
 						],
-						'vertical': 'false'
+						'selectedCount': '1',
+						'selectedEntries': [
+							'0'
+						],
+						'command': '.uno:CharFontName',
+						'accessibility': { focusBack: false,	combination: 'FF',	de: null }
 					},
 					{
-						'type': 'container',
-						'children': [
-							{
-								'type': 'toolbox',
-								'children': [
-									{
-										'id': 'home-bold',
-										'type': 'toolitem',
-										'text': _UNO('.uno:Bold'),
-										'command': '.uno:Bold',
-										'accessibility': { focusBack: true, 	combination: '1',	de: '1' }
-									},
-									{
-										'id': 'home-italic',
-										'type': 'toolitem',
-										'text': _UNO('.uno:Italic'),
-										'command': '.uno:Italic',
-										'accessibility': { focusBack: true, 	combination: '2',	de: '2' }
-									},
-									{
-										'id': 'home-underline',
-										'type': 'toolitem',
-										'text': _UNO('.uno:Underline'),
-										'command': '.uno:Underline',
-										'accessibility': { focusBack: true, 	combination: '3',	de: '3' }
-									},
-									{
-										'id': 'home-strikeout',
-										'type': 'toolitem',
-										'text': _UNO('.uno:Strikeout'),
-										'command': '.uno:Strikeout',
-										'accessibility': { focusBack: true, 	combination: '4',	de: '4' }
-									},
-									{
-										'id': 'home-subscript',
-										'type': 'toolitem',
-										'text': _UNO('.uno:SubScript'),
-										'command': '.uno:SubScript',
-										'accessibility': { focusBack: true, 	combination: '5',	de: '5' }
-									},
-									{
-										'id': 'home-superscript',
-										'type': 'toolitem',
-										'text': _UNO('.uno:SuperScript'),
-										'command': '.uno:SuperScript',
-										'accessibility': { focusBack: true, 	combination: '6',	de: '6' }
-									},
-									{
-										'id': 'home-spacing:CharSpacingMenu',
-										'type': 'menubutton',
-										'noLabel': true,
-										'text': _UNO('.uno:Spacing'),
-										'command': '.uno:CharSpacing',
-										'accessibility': { focusBack: false,	combination: 'FT',	de: null }
-									},
-									{
-										'id': 'home-back-color:ColorPickerMenu',
-										'class': 'unospan-CharBackColor',
-										'type': 'toolitem',
-										'noLabel': true,
-										'text': _UNO('.uno:CharBackColor', 'text'),
-										'command': '.uno:CharBackColor',
-										'accessibility': { focusBack: true,	combination: 'HC',	de:	null }
-									},
-									{
-										'id': 'home-color:ColorPickerMenu',
-										'class': 'unospan-FontColor',
-										'type': 'toolitem',
-										'noLabel': true,
-										'text': _UNO('.uno:Color'),
-										'command': '.uno:Color',
-										'accessibility': { focusBack: true,	combination: 'FC',	de: null }
-									}
-								]
-							}
+						'id': 'fontsizecombobox',
+						'type': 'combobox',
+						'text': '12 pt',
+						'entries': [
+							'12 pt'
 						],
-						'vertical': 'false'
+						'selectedCount': '1',
+						'selectedEntries': [
+							'0'
+						],
+						'command': '.uno:FontHeight',
+						'accessibility': { focusBack: false,	combination: 'FS',	de: null }
+					},
+					{
+						'id': 'home-grow',
+						'type': 'toolitem',
+						'text': _UNO('.uno:Grow'),
+						'command': '.uno:Grow',
+						'accessibility': { focusBack: true, 	combination: 'FG',	de: 'SV' }
+					},
+					{
+						'id': 'home-shrink',
+						'type': 'toolitem',
+						'text': _UNO('.uno:Shrink'),
+						'command': '.uno:Shrink',
+						'accessibility': { focusBack: true, 	combination: 'FK',	de: 'J' }
 					}
 				],
-				'vertical': 'true'
-			},]
-			}
-
-				let homeFont = 			{
-				'type': 'overflowgroup',
-				'id': 'home-font',
-				'name': _('Font'),
-				'more': {
-					'command':'.uno:FontDialog',
-					'accessibility': { focusBack: true,	combination: 'MF', de: null },
-				},
-				'accessibility': { focusBack: false,	combination: 'FF',	de: null },
-				'children': [
+				'vertical': 'false'
+			},
 			{
 				'type': 'container',
 				'children': [
 					{
-						'type': 'container',
+						'type': 'toolbox',
 						'children': [
 							{
-								'id': 'fontnamecombobox',
-								'type': 'combobox',
-								'text': 'Carlito',
-								'entries': [
-									'Carlito'
-								],
-								'selectedCount': '1',
-								'selectedEntries': [
-									'0'
-								],
-								'command': '.uno:CharFontName',
-								'accessibility': { focusBack: false,	combination: 'FF',	de: null }
-							},
-							{
-								'id': 'fontsizecombobox',
-								'type': 'combobox',
-								'text': '12 pt',
-								'entries': [
-									'12 pt'
-								],
-								'selectedCount': '1',
-								'selectedEntries': [
-									'0'
-								],
-								'command': '.uno:FontHeight',
-								'accessibility': { focusBack: false,	combination: 'FS',	de: null }
-							},
-							{
-								'id': 'home-grow',
+								'id': 'home-strikeout',
 								'type': 'toolitem',
-								'text': _UNO('.uno:Grow'),
-								'command': '.uno:Grow',
-								'accessibility': { focusBack: true, 	combination: 'FG',	de: 'SV' }
+								'text': _UNO('.uno:Strikeout'),
+								'command': '.uno:Strikeout',
+								'accessibility': { focusBack: true, 	combination: '4',	de: '4' }
 							},
 							{
-								'id': 'home-shrink',
+								'id': 'home-subscript',
 								'type': 'toolitem',
-								'text': _UNO('.uno:Shrink'),
-								'command': '.uno:Shrink',
-								'accessibility': { focusBack: true, 	combination: 'FK',	de: 'J' }
-							}
-						],
-						'vertical': 'false'
-					},
-					{
-						'type': 'container',
-						'children': [
+								'text': _UNO('.uno:SubScript'),
+								'command': '.uno:SubScript',
+								'accessibility': { focusBack: true, 	combination: '5',	de: '5' }
+							},
 							{
-								'type': 'toolbox',
-								'children': [
-									{
-										'id': 'home-strikeout',
-										'type': 'toolitem',
-										'text': _UNO('.uno:Strikeout'),
-										'command': '.uno:Strikeout',
-										'accessibility': { focusBack: true, 	combination: '4',	de: '4' }
-									},
-									{
-										'id': 'home-subscript',
-										'type': 'toolitem',
-										'text': _UNO('.uno:SubScript'),
-										'command': '.uno:SubScript',
-										'accessibility': { focusBack: true, 	combination: '5',	de: '5' }
-									},
-									{
-										'id': 'home-superscript',
-										'type': 'toolitem',
-										'text': _UNO('.uno:SuperScript'),
-										'command': '.uno:SuperScript',
-										'accessibility': { focusBack: true, 	combination: '6',	de: '6' }
-									},
-									{
-										'id': 'home-spacing:CharSpacingMenu',
-										'type': 'menubutton',
-										'noLabel': true,
-										'text': _UNO('.uno:Spacing'),
-										'command': '.uno:CharSpacing',
-										'accessibility': { focusBack: false,	combination: 'FT',	de: null }
-									},
-									{
-										'id': 'home-back-color:ColorPickerMenu',
-										'class': 'unospan-CharBackColor',
-										'type': 'toolitem',
-										'noLabel': true,
-										'text': _UNO('.uno:CharBackColor', 'text'),
-										'command': '.uno:CharBackColor',
-										'accessibility': { focusBack: true,	combination: 'HC',	de:	null }
-									},
-									{
-										'id': 'home-color:ColorPickerMenu',
-										'class': 'unospan-FontColor',
-										'type': 'toolitem',
-										'noLabel': true,
-										'text': _UNO('.uno:Color'),
-										'command': '.uno:Color',
-										'accessibility': { focusBack: true,	combination: 'FC',	de: null }
-									}
-								]
+								'id': 'home-superscript',
+								'type': 'toolitem',
+								'text': _UNO('.uno:SuperScript'),
+								'command': '.uno:SuperScript',
+								'accessibility': { focusBack: true, 	combination: '6',	de: '6' }
+							},
+							{
+								'id': 'home-spacing:CharSpacingMenu',
+								'type': 'menubutton',
+								'noLabel': true,
+								'text': _UNO('.uno:Spacing'),
+								'command': '.uno:CharSpacing',
+								'accessibility': { focusBack: false,	combination: 'FT',	de: null }
+							},
+							{
+								'id': 'home-back-color:ColorPickerMenu',
+								'class': 'unospan-CharBackColor',
+								'type': 'toolitem',
+								'noLabel': true,
+								'text': _UNO('.uno:CharBackColor', 'text'),
+								'command': '.uno:CharBackColor',
+								'accessibility': { focusBack: true,	combination: 'HC',	de:	null }
+							},
+							{
+								'id': 'home-color:ColorPickerMenu',
+								'class': 'unospan-FontColor',
+								'type': 'toolitem',
+								'noLabel': true,
+								'text': _UNO('.uno:Color'),
+								'command': '.uno:Color',
+								'accessibility': { focusBack: true,	combination: 'FC',	de: null }
 							}
-						],
-						'vertical': 'false'
+						]
 					}
 				],
-				'vertical': 'true'
-			},]
+				'vertical': 'false'
 			}
-
-
-
-
-
-
+		],
+		'vertical': 'true'
+	},]
+		}
 
 		let homeParagraph = 			{
 				'type': 'overflowgroup',
@@ -903,7 +802,7 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 										'type': 'toolitem',
 										'text': _UNO('.uno:DecrementIndent'),
 										'command': '.uno:DecrementIndent',
-										'accessibility': { focusBack: true, 	combination: 'AO',	de: 'PI' }
+										'accessibilityverticalBreak': { focusBack: true, 	combination: 'AO',	de: 'PI' }
 									},
 									{
 										'id': 'home-control-codes',
@@ -991,18 +890,46 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 				'vertical': 'true'
 			}
 
+			let formartPaintBrush = 								{
+									'id': 'home-brush',
+									'type': 'toolitem',
+									'text': _UNO('.uno:FormatPaintbrush'),
+									'command': '.uno:FormatPaintbrush',
+									'accessibility': { focusBack: true,	combination: 'FP',	de: null }
+								}
 
-			console.log("disableTest: ",disableFont,disableParagraph);
+			let homeInsertPageBreak =							{
+								'id': 'home-insert-page-break',
+								'type': 'toolitem',
+								'text': _UNO('.uno:InsertPagebreak', 'text'),
+								'command': '.uno:InsertPagebreak',
+								'accessibility': { focusBack: true, 	combination: 'IP',	de: null }
+							}
+			let pastMenu = {
+					'id': 'home-paste:PasteMenu',
+					'type': 'menubutton',
+					'text': _UNO('.uno:Paste'),
+					'command': '.uno:Paste',
+					'accessibility': { focusBack: false,	combination: 'V',	de: null }
+				}
 			
-		if(disableFont){
-			console.log("disable1");
-			
+		if(profile == "textElement"){
+			verticalBreak = {}
 			homeFont = {}
-		}
-		if(disableParagraph){
-				console.log("disable2");
 			homeParagraph = {}
+			formartPaintBrush = {}
+			homeInsertPageBreak = {}
+			pastMenu = {
+					'id': 'home-paste:Paste',
+					'type': 'customtoolitem',
+					'text': _UNO('.uno:PasteSpecial'),
+					'command': '.uno:PasteSpecial',
+					'accessibility': { focusBack: false,	combination: 'V',	de: null }					
+				}
+									
 		}
+
+
 
 					var content = [
 			{
@@ -1032,14 +959,8 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 				'id': 'home-clipboard',
 				'name': _('Clipboard'),
 				'accessibility': { focusBack: false,	combination: 'V',	de: null },
-				'children' : [
-				{
-					'id': 'home-paste:PasteMenu',
-					'type': 'menubutton',
-					'text': _UNO('.uno:Paste'),
-					'command': '.uno:Paste',
-					'accessibility': { focusBack: false,	combination: 'V',	de: null }
-				},
+				'children' : [   
+				pastMenu,
 				{
 					'type': 'container',
 					'children': [
@@ -1053,13 +974,7 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 									'command': '.uno:Cut',
 									'accessibility': { focusBack: true, 	combination: 'X',	de: 'X' }
 								},
-								{
-									'id': 'home-brush',
-									'type': 'toolitem',
-									'text': _UNO('.uno:FormatPaintbrush'),
-									'command': '.uno:FormatPaintbrush',
-									'accessibility': { focusBack: true,	combination: 'FP',	de: null }
-								}
+							formartPaintBrush
 							]
 						},
 						{
@@ -1088,7 +1003,7 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 			{ type: 'separator', id: 'home-resertattributes-break', orientation: 'vertical' },
 
 			homeFont,
-			{ type: 'separator', id: 'home-fontcombobox-break', orientation: 'vertical' },
+			verticalBreak,
 			homeParagraph,
 			{
 			   'type': 'overflowgroup',
@@ -1163,13 +1078,7 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 					{
 						'type': 'toolbox',
 						'children': [
-							{
-								'id': 'home-insert-page-break',
-								'type': 'toolitem',
-								'text': _UNO('.uno:InsertPagebreak', 'text'),
-								'command': '.uno:InsertPagebreak',
-								'accessibility': { focusBack: true, 	combination: 'IP',	de: null }
-							},
+							homeInsertPageBreak,
 							{
 								'id': 'CharmapControl',
 								'class': 'unoCharmapControl',
@@ -1223,14 +1132,588 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 				]
 			},
 		];
+
 		
+
+
 		
+
 	
 
 		return this.getTabPage(homeTabName, content);
 	},
 
+	getEscribaTab: function() {
+		/* escriba edit
+		hide and show icons for editing
+		*/
+		
+		let verticalBreak = { type: 'separator', id: 'home-fontcombobox-break', orientation: 'vertical' };
+
+		let homeFont = 			{
+		'type': 'overflowgroup',
+		'id': 'home-font',
+		'name': _('Font'),
+		'more': {
+			'command':'.uno:FontDialog',
+			'accessibility': { focusBack: true,	combination: 'MF', de: null },
+		},
+		'accessibility': { focusBack: false,	combination: 'FF',	de: null },
+		'children': [
+	{
+		'type': 'container',
+		'children': [
+			{
+				'type': 'container',
+				'children': [
+					{
+						'id': 'fontnamecombobox',
+						'type': 'combobox',
+						'text': 'Carlito',
+						'entries': [
+							'Carlito'
+						],
+						'selectedCount': '1',
+						'selectedEntries': [
+							'0'
+						],
+						'command': '.uno:CharFontName',
+						'accessibility': { focusBack: false,	combination: 'FF',	de: null }
+					},
+					{
+						'id': 'fontsizecombobox',
+						'type': 'combobox',
+						'text': '12 pt',
+						'entries': [
+							'12 pt'
+						],
+						'selectedCount': '1',
+						'selectedEntries': [
+							'0'
+						],
+						'command': '.uno:FontHeight',
+						'accessibility': { focusBack: false,	combination: 'FS',	de: null }
+					},
+					{
+						'id': 'home-grow',
+						'type': 'toolitem',
+						'text': _UNO('.uno:Grow'),
+						'command': '.uno:Grow',
+						'accessibility': { focusBack: true, 	combination: 'FG',	de: 'SV' }
+					},
+					{
+						'id': 'home-shrink',
+						'type': 'toolitem',
+						'text': _UNO('.uno:Shrink'),
+						'command': '.uno:Shrink',
+						'accessibility': { focusBack: true, 	combination: 'FK',	de: 'J' }
+					}
+				],
+				'vertical': 'false'
+			},
+			{
+				'type': 'container',
+				'children': [
+					{
+						'type': 'toolbox',
+						'children': [
+							{
+								'id': 'home-strikeout',
+								'type': 'toolitem',
+								'text': _UNO('.uno:Strikeout'),
+								'command': '.uno:Strikeout',
+								'accessibility': { focusBack: true, 	combination: '4',	de: '4' }
+							},
+							{
+								'id': 'home-subscript',
+								'type': 'toolitem',
+								'text': _UNO('.uno:SubScript'),
+								'command': '.uno:SubScript',
+								'accessibility': { focusBack: true, 	combination: '5',	de: '5' }
+							},
+							{
+								'id': 'home-superscript',
+								'type': 'toolitem',
+								'text': _UNO('.uno:SuperScript'),
+								'command': '.uno:SuperScript',
+								'accessibility': { focusBack: true, 	combination: '6',	de: '6' }
+							},
+							{
+								'id': 'home-spacing:CharSpacingMenu',
+								'type': 'menubutton',
+								'noLabel': true,
+								'text': _UNO('.uno:Spacing'),
+								'command': '.uno:CharSpacing',
+								'accessibility': { focusBack: false,	combination: 'FT',	de: null }
+							},
+							{
+								'id': 'home-back-color:ColorPickerMenu',
+								'class': 'unospan-CharBackColor',
+								'type': 'toolitem',
+								'noLabel': true,
+								'text': _UNO('.uno:CharBackColor', 'text'),
+								'command': '.uno:CharBackColor',
+								'accessibility': { focusBack: true,	combination: 'HC',	de:	null }
+							},
+							{
+								'id': 'home-color:ColorPickerMenu',
+								'class': 'unospan-FontColor',
+								'type': 'toolitem',
+								'noLabel': true,
+								'text': _UNO('.uno:Color'),
+								'command': '.uno:Color',
+								'accessibility': { focusBack: true,	combination: 'FC',	de: null }
+							}
+						]
+					}
+				],
+				'vertical': 'false'
+			}
+		],
+		'vertical': 'true'
+	},]
+		}
+
+		let homeParagraph = 			{
+				'type': 'overflowgroup',
+				'id': 'home-paragraph',
+				'name': _('Paragraph'),
+				'accessibility': { focusBack: false, 	combination: 'U',	de: 'AA' },
+				'more': {
+					'command':'.uno:ParagraphDialog',
+					'accessibility': { focusBack: true,	combination: 'MP', de: null },
+				},
+				'children': [
+					{
+						'type': 'container',
+						'children': [
+							{
+								'type': 'toolbox',
+								'children': [
+									{
+										'id': 'home-default-bullet',
+										'type': 'toolitem',
+										'text': _UNO('.uno:DefaultBullet'),
+										'command': '.uno:DefaultBullet',
+										'accessibility': { focusBack: true, 	combination: 'U',	de: 'AA' },
+										'disable' : true
+									},
+									{
+										'id': 'home-default-numbering',
+										'type': 'toolitem',
+										'text': _UNO('.uno:DefaultNumbering'),
+										'command': '.uno:DefaultNumbering',
+										'accessibility': { focusBack: true, 	combination: 'N',	de: 'GN' }
+									},
+									{
+										'id': 'home-increment-indent',
+										'type': 'toolitem',
+										'text': _UNO('.uno:IncrementIndent'),
+										'command': '.uno:IncrementIndent',
+										'accessibility': { focusBack: true, 	combination: 'AI',	de: 'ÖI' }
+									},
+									{
+										'id': 'home-decrement-indent',
+										'type': 'toolitem',
+										'text': _UNO('.uno:DecrementIndent'),
+										'command': '.uno:DecrementIndent',
+										'accessibilityverticalBreak': { focusBack: true, 	combination: 'AO',	de: 'PI' }
+									},
+									{
+										'id': 'home-control-codes',
+										'type': 'toolitem',
+										'text': _UNO('.uno:ControlCodes', 'text'),
+										'command': '.uno:ControlCodes',
+										'accessibility': { focusBack: true, 	combination: 'FM',	de: 'FM' }
+									},
+									{
+										'id': 'home-para-left-to-right',
+										'type': 'toolitem',
+										'text': _UNO('.uno:ParaLeftToRight'),
+										'command': '.uno:ParaLeftToRight',
+										'accessibility': { focusBack: true, 	combination: 'TL',	de: 'EB' }
+									},
+									{
+										'id': 'home-para-right-to-left',
+										'type': 'toolitem',
+										'text': _UNO('.uno:ParaRightToLeft'),
+										'command': '.uno:ParaRightToLeft',
+										'accessibility': { focusBack: true,	combination: 'TR', de: null }
+									}
+								]
+							},
+						],
+						'vertical': 'false'
+					},
+					{
+						'type': 'container',
+						'children': [
+							{
+								'type': 'toolbox',
+								'children': [
+									{
+										'id': 'home-left-para',
+										'type': 'toolitem',
+										'text': _UNO('.uno:LeftPara'),
+										'command': '.uno:LeftPara',
+										'accessibility': { focusBack: true, 	combination: 'AL',	de: 'AL' }
+									},
+									{
+										'id': 'home-center-para',
+										'type': 'toolitem',
+										'text': _UNO('.uno:CenterPara'),
+										'command': '.uno:CenterPara',
+										'accessibility': { focusBack: true, 	combination: 'AC',	de: 'RZ' }
+									},
+									{
+										'id': 'home-right-para',
+										'type': 'toolitem',
+										'text': _UNO('.uno:RightPara'),
+										'command': '.uno:RightPara',
+										'accessibility': { focusBack: true, 	combination: 'AR',	de: 'RE' }
+									},
+									{
+										'id': 'home-justify-para',
+										'type': 'toolitem',
+										'text': _UNO('.uno:JustifyPara'),
+										'command': '.uno:JustifyPara',
+										'accessibility': { focusBack: true, 	combination: 'AJ',	de: 'OL' }
+									},
+									{
+										'id': 'home-line-spacing:LineSpacingMenu',
+										'type': 'menubutton',
+										'noLabel': true,
+										'text': _UNO('.uno:LineSpacing'),
+										'command': '.uno:LineSpacing',
+										'accessibility': { focusBack: false,	combination: 'K',	de: null }
+									},
+									{
+										'id': 'home-background-color:ColorPickerMenu',
+										'class': 'unospan-BackgroundColor',
+										'noLabel': true,
+										'type': 'toolitem',
+										'text': _UNO('.uno:BackgroundColor'),
+										'command': '.uno:BackgroundColor',
+										'accessibility': { focusBack: true,	combination: 'BC',	de: null }
+									}
+								]
+							},
+						],
+						'vertical': 'false'
+					}
+				],
+				'vertical': 'true'
+			}
+
+			let formartPaintBrush = 								{
+									'id': 'home-brush',
+									'type': 'toolitem',
+									'text': _UNO('.uno:FormatPaintbrush'),
+									'command': '.uno:FormatPaintbrush',
+									'accessibility': { focusBack: true,	combination: 'FP',	de: null }
+								}
+
+			let homeInsertPageBreak =							{
+								'id': 'home-insert-page-break',
+								'type': 'toolitem',
+								'text': _UNO('.uno:InsertPagebreak', 'text'),
+								'command': '.uno:InsertPagebreak',
+								'accessibility': { focusBack: true, 	combination: 'IP',	de: null }
+							}
+			let pastMenu = {
+					'id': 'home-paste:PasteMenu',
+					'type': 'menubutton',
+					'text': _UNO('.uno:Paste'),
+					'command': '.uno:Paste',
+					'accessibility': { focusBack: false,	combination: 'V',	de: null }
+				}
+			
+		if(profile == "textElement"){
+			verticalBreak = {}
+			homeFont = {}
+			homeParagraph = {}
+			formartPaintBrush = {}
+			homeInsertPageBreak = {}
+			pastMenu = {
+					'id': 'home-paste:Paste',
+					'type': 'customtoolitem',
+					'text': _UNO('.uno:PasteSpecial'),
+					'command': '.uno:PasteSpecial',
+					'accessibility': { focusBack: false,	combination: 'V',	de: null }					
+				}
+									
+		}
+
+
+
+					var content = [
+			{
+				'id': 'home-undo-redo',
+				'type': 'container',
+				'children': [
+					{
+						'id': 'home-undo',
+						'type': 'toolitem',
+						'text': _UNO('.uno:Undo'),
+						'command': '.uno:Undo',
+						'accessibility': { focusBack: true,	combination: 'ZZ',	de: 'ZZ' }
+					},
+					{
+						'id': 'home-redo',
+						'type': 'toolitem',
+						'text': _UNO('.uno:Redo'),
+						'command': '.uno:Redo',
+						'accessibility': { focusBack: true,	combination: 'O',	de: 'W' }
+					},
+				],
+				'vertical': 'true'
+			},
+			{ type: 'separator', id: 'home-undoredo-break', orientation: 'vertical' },
+			{
+				'type': 'overflowgroup',
+				'id': 'home-clipboard',
+				'name': _('Clipboard'),
+				'accessibility': { focusBack: false,	combination: 'V',	de: null },
+				'children' : [   
+				pastMenu,
+				{
+					'type': 'container',
+					'children': [
+						{
+							'type': 'toolbox',
+							'children': [
+								{
+									'id': 'home-cut',
+									'type': 'customtoolitem',
+									'text': _UNO('.uno:Cut'),
+									'command': '.uno:Cut',
+									'accessibility': { focusBack: true, 	combination: 'X',	de: 'X' }
+								},
+							formartPaintBrush
+							]
+						},
+						{
+							'type': 'toolbox',
+							'children': [
+								{
+									'id': 'home-copy',
+									'type': 'customtoolitem',
+									'text': _UNO('.uno:Copy'),
+									'command': '.uno:Copy',
+									'accessibility': { focusBack: true, 	combination: 'C',	de: 'C' }
+								},
+								{
+									'id': 'home-reset-attributes',
+									'type': 'toolitem',
+									'text': _UNO('.uno:ResetAttributes'),
+									'command': '.uno:ResetAttributes',
+									'accessibility': { focusBack: true, 	combination: 'E',	de: 'Q' }
+								}
+							]
+						}
+					],
+					'vertical': 'true'
+				}],
+			},
+			{ type: 'separator', id: 'home-resertattributes-break', orientation: 'vertical' },
+
+			homeFont,
+			verticalBreak,
+			homeParagraph,
+			{
+			   'type': 'overflowgroup',
+			   'id': 'home-stylesview-group',
+			   'nofold': true,
+			   'name':_('Styles'),
+			   'children' : [
+					{
+						   'id': 'stylesview',
+						   'type': 'iconview',
+						   'entries': [],
+						   'vertical': 'false'
+					},
+			   ]
+			},
+			{
+				'id': 'stylesview-btn',
+				'type': 'container',
+				'children': [
+					{
+						'id': 'scroll-up',
+						'type': 'customtoolitem',
+						'text': _('Scroll up'),
+						'command': 'scrollpreviewup',
+						'icon': 'lc_searchprev.svg',
+					},
+					{
+						'id': 'scroll-down',
+						'type': 'customtoolitem',
+						'text': _('Scroll down'),
+						'command': 'scrollpreviewdown',
+						'icon': 'lc_searchnext.svg',
+					},
+					{
+						'id': 'format-style-list-dialog',
+						'type': 'toolitem',
+						'text': _('Style list'),
+						'command': '.uno:SidebarDeck.StyleListDeck',
+						'icon': 'lc_stylepreviewmore.svg',
+						'accessibility': { focusBack: true, combination: 'SD', de: null }
+					},
+				],
+				'vertical': 'true'
+			},
+			{
+				'type': 'overflowgroup',
+				'id': 'home-insert',
+				'name':_('Insert'),
+				'accessibility': { focusBack: false,	combination: 'IT',	de:	null },
+				'children': [
+					{
+						'type': 'toolbox',
+						'children': [
+							{
+								'id': 'home-insert-table:InsertTableMenu',
+								'type': 'menubutton',
+								'noLabel': true,
+								'text': _UNO('.uno:InsertTable', 'text'),
+								'command': '.uno:InsertTable',
+								'accessibility': { focusBack: false,	combination: 'IT',	de:	null }
+							},
+							{
+								'id': 'home-insert-graphic:InsertImageMenu',
+								'type': 'menubutton',
+								'noLabel': true,
+								'text': _UNO('.uno:InsertGraphic'),
+								'command': '.uno:InsertGraphic',
+								'accessibility': { focusBack: true, 	combination: 'IG',	de: null }
+							}
+						]
+					},
+					{
+						'type': 'toolbox',
+						'children': [
+							homeInsertPageBreak,
+							{
+								'id': 'CharmapControl',
+								'class': 'unoCharmapControl',
+								'type': 'customtoolitem',
+								'text': _UNO('.uno:CharmapControl'),
+								'command': 'charmapcontrol',
+								'accessibility': { focusBack: false,	combination: 'IS',	de:	null }
+							}
+						]
+					}
+				],
+				'vertical': 'true'
+			},
+			{ type: 'separator', id: 'home-charmapcontrol-break', orientation: 'vertical' },
+			{
+				'type': 'overflowgroup',
+				'id': 'home-search',
+				'name': _('Search'),
+				'accessibility': { focusBack: false,	combination: 'SS',	de: 'SS' },
+				'children': [
+					{
+						'type': 'container',
+						'children': [
+							{
+								'type': 'toolbox',
+								'children': [
+									{
+										'id': 'home-search',
+										'class': 'unoSearch',
+										'type': 'customtoolitem',
+										'text': _('Search'),
+										'accessibility': { focusBack: false,	combination: 'SS',	de: 'SS' }
+									}
+								]
+							},
+							{
+								'type': 'toolbox',
+								'children': [
+									{
+										'id': 'home-search-dialog',
+										'type': 'toolitem',
+										'text': _('Replace'),
+										'command': '.uno:SearchDialog?InitialFocusReplace:bool=true',
+										'accessibility': { focusBack: false, 	combination: 'FD',	de: 'US' }
+									}
+								]
+							}
+						],
+						'vertical': 'true'
+					},
+				]
+			},
+		];
+
+		
+
+
+		
+
+	
+
+		return this.getTabPage(escribaTabName, content);
+	},
+
 	getFormatTab: function() {
+
+		let character = {
+						'id': 'format-font-dialog',
+						'type': 'bigtoolitem',
+						'text': _UNO('.uno:FontDialog', 'text'),
+						'command': '.uno:FontDialog',
+						'accessibility': { focusBack: false, combination: 'A', de: null }
+					}
+		let format = 
+					{
+						'id': 'format-FormatMenu:FormatMenu',
+						'type': 'menubutton',
+						'text': _UNO('.uno:FormatMenu', 'text'),
+						'command': '.uno:FormatMenu',
+						'accessibility': { focusBack: false, combination: 'FT', de: null }
+					}
+		let paragraph =
+					{
+						'id': 'format-paragraph-dialog',
+						'type': 'bigtoolitem',
+						'text': _UNO('.uno:ParagraphDialog', 'text'),
+						'command': '.uno:ParagraphDialog',
+						'accessibility': { focusBack: false, combination: 'B', de: null }
+					}
+
+
+		let pageDialog = 	{
+				'id': 'format-page-dialog',
+				'type': 'bigtoolitem',
+				'text': _UNO('.uno:PageDialog', 'text'),
+				'command': '.uno:PageDialog',
+				'accessibility': { focusBack: false, combination: 'D', de: null }
+			}
+		
+		let pageDialogBreak = { type: 'separator', id: 'format-pagedialog-break', orientation: 'vertical' }
+
+		let theme = 	{
+				'id': 'format-theme-dialog',
+				'type': 'bigtoolitem',
+				'text': _UNO('.uno:ThemeDialog'),
+				'command': '.uno:ThemeDialog',
+				'accessibility': { focusBack: false, combination: 'J', de: null }
+			}
+		
+		let themeBreak = { type: 'separator', id: 'format-objecttitledescription-break', orientation: 'vertical' }
+		if(profile == "textElement"){
+			character = {}
+			format = {}
+			paragraph = {}
+			pageDialog = {}
+			pageDialogBreak = {}
+			theme = {}
+			themeBreak = {}
+		}
+
 		var content = [
 			{
 				'type': 'overflowgroup',
@@ -1238,27 +1721,9 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 				'name':_('Style'),
 				'accessibility': { focusBack: false, combination: 'A', de: null },
 				'children' : [
-					{
-						'id': 'format-font-dialog',
-						'type': 'bigtoolitem',
-						'text': _UNO('.uno:FontDialog', 'text'),
-						'command': '.uno:FontDialog',
-						'accessibility': { focusBack: false, combination: 'A', de: null }
-					},
-					{
-						'id': 'format-FormatMenu:FormatMenu',
-						'type': 'menubutton',
-						'text': _UNO('.uno:FormatMenu', 'text'),
-						'command': '.uno:FormatMenu',
-						'accessibility': { focusBack: false, combination: 'FT', de: null }
-					},
-					{
-						'id': 'format-paragraph-dialog',
-						'type': 'bigtoolitem',
-						'text': _UNO('.uno:ParagraphDialog', 'text'),
-						'command': '.uno:ParagraphDialog',
-						'accessibility': { focusBack: false, combination: 'B', de: null }
-					},
+					character,
+					format,
+					paragraph,
 					{
 						'id': 'format-style-dialog',
 						'type': 'bigtoolitem',
@@ -1293,14 +1758,8 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 				]
 			},
 			{ type: 'separator', id: 'format-outlinebullet-break', orientation: 'vertical' },
-			{
-				'id': 'format-page-dialog',
-				'type': 'bigtoolitem',
-				'text': _UNO('.uno:PageDialog', 'text'),
-				'command': '.uno:PageDialog',
-				'accessibility': { focusBack: false, combination: 'D', de: null }
-			},
-			{ type: 'separator', id: 'format-pagedialog-break', orientation: 'vertical' },
+			pageDialog,
+			pageDialogBreak,
 			{
 				'id': 'format-format-columns',
 				'type': 'bigtoolitem',
@@ -1308,20 +1767,7 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 				'command': '.uno:FormatColumns',
 				'accessibility': { focusBack: false, combination: 'E', de: null }
 			},
-			{
-				'id': 'format-edit-region',
-				'type': 'bigtoolitem',
-				'text': _UNO('.uno:EditRegion', 'text'),
-				'command': '.uno:EditRegion',
-				'accessibility': { focusBack: false, combination: 'F', de: null }
-			},
-			{
-				'id': 'format-format-line',
-				'type': 'bigtoolitem',
-				'text': _UNO('.uno:FormatLine'),
-				'command': '.uno:FormatLine',
-				'accessibility': { focusBack: false, combination: 'G', de: null }
-			},
+
 			{
 				'id': 'format-format-area',
 				'type': 'bigtoolitem',
@@ -1376,23 +1822,20 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 				],
 				'vertical': 'true'
 			},
-			{ type: 'separator', id: 'format-objecttitledescription-break', orientation: 'vertical' },
-			{
-				'id': 'format-theme-dialog',
-				'type': 'bigtoolitem',
-				'text': _UNO('.uno:ThemeDialog'),
-				'command': '.uno:ThemeDialog',
-				'accessibility': { focusBack: false, combination: 'J', de: null }
-			}
+			themeBreak,
+			theme
 		];
 
 		return this.getTabPage(formatTabName, content);
 	},
 
+
+	
+
 	getInsertTab: function() {
 		var isODF = app.LOUtil.isFileODF(this.map);
-		var content = [
-			{
+
+		let insertPageControl = {
 				'type': 'overflowgroup',
 				'id': 'insert-page-control',
 				'name':_('Page'),
@@ -1413,7 +1856,68 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 						'accessibility': { focusBack: false,	combination: 'TI',	de:	null }
 					},
 				]
-			},
+			}
+		
+			let insertInsertAnnotaion = {
+				'id': 'insert-insert-annotation',
+				'type': 'bigtoolitem',
+				'text': _UNO('.uno:InsertAnnotation', 'text'),
+				'command': '.uno:InsertAnnotation',
+				'accessibility': { focusBack: false, combination: 'ZC', de: 'ZC' }
+			}
+
+			let insertAnnotationBreak = { type: 'separator', id: 'insert-insertannotation-break', orientation: 'vertical' }
+
+			let headerAndFooter = 	{
+						'type': 'container',
+						'children': [
+							{
+								'type': 'toolbox',
+								'children': [
+									{
+										'id': 'insert-insert-page-header',
+										'type': 'toolitem',
+										'text': _UNO('.uno:InsertPageHeader', 'text'),
+										'command': '.uno:InsertPageHeader',
+										'accessibility': { focusBack: true,	combination: 'H',	de:	'H' }
+									}
+								]
+							},
+							{
+								'type': 'toolbox',
+								'children': [
+									{
+										'id': 'insert-insert-page-footer',
+										'type': 'toolitem',
+										'text': _UNO('.uno:InsertPageFooter', 'text'),
+										'command': '.uno:InsertPageFooter',
+										'accessibility': { focusBack: true,	combination: 'O',	de:	null }
+									}
+								]
+							}
+						],
+						'vertical': 'true'
+					}
+			
+			let InsertQrCode = 	{
+						'id': 'insert-QrCode',
+						'type': 'bigtoolitem',
+						'text': _UNO('.uno:InsertQrCode', 'text'),
+						'command': '.uno:InsertQrCode',
+						'accessibility': { focusBack: false,	combination: 'IQ',	de: null },
+					}
+
+
+		if(profile == "textElement"){
+			insertPageControl = {}
+			insertInsertAnnotaion = {}
+			insertAnnotationBreak={}
+			headerAndFooter ={}
+			InsertQrCode={}
+
+		}
+		var content = [
+			insertPageControl,
 			{ type: 'separator', id: 'insert-insertpagebreak-break', orientation: 'vertical' },
 			{
 				'id': 'insert-insert-table:InsertTableMenu',
@@ -1548,50 +2052,16 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 				'id': 'insert-remoteaicontent-break',
 				'orientation': 'vertical'
 			} : {},
-			{
-				'id': 'insert-insert-annotation',
-				'type': 'bigtoolitem',
-				'text': _UNO('.uno:InsertAnnotation', 'text'),
-				'command': '.uno:InsertAnnotation',
-				'accessibility': { focusBack: false, combination: 'ZC', de: 'ZC' }
-			},
-			{ type: 'separator', id: 'insert-insertannotation-break', orientation: 'vertical' },
+			insertInsertAnnotaion,
+			insertAnnotationBreak,
 			{
 				'type': 'overflowgroup',
 				'id': 'insert-header-footer',
 				'name':_('Header & Footer'),
 				'accessibility': { focusBack: false,	combination: 'H',	de:	'H' },
 				'children' : [
-					{
-						'type': 'container',
-						'children': [
-							{
-								'type': 'toolbox',
-								'children': [
-									{
-										'id': 'insert-insert-page-header',
-										'type': 'toolitem',
-										'text': _UNO('.uno:InsertPageHeader', 'text'),
-										'command': '.uno:InsertPageHeader',
-										'accessibility': { focusBack: true,	combination: 'H',	de:	'H' }
-									}
-								]
-							},
-							{
-								'type': 'toolbox',
-								'children': [
-									{
-										'id': 'insert-insert-page-footer',
-										'type': 'toolitem',
-										'text': _UNO('.uno:InsertPageFooter', 'text'),
-										'command': '.uno:InsertPageFooter',
-										'accessibility': { focusBack: true,	combination: 'O',	de:	null }
-									}
-								]
-							}
-						],
-						'vertical': 'true'
-					},
+					headerAndFooter,
+
 					{
 						'type': 'container',
 						'children': [
@@ -1747,13 +2217,7 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 						],
 						'vertical': 'true'
 					},
-					{
-						'id': 'insert-QrCode',
-						'type': 'bigtoolitem',
-						'text': _UNO('.uno:InsertQrCode', 'text'),
-						'command': '.uno:InsertQrCode',
-						'accessibility': { focusBack: false,	combination: 'IQ',	de: null },
-					},
+					InsertQrCode,
 				]
 			},
 		];
@@ -1817,23 +2281,9 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 
 	getViewTab: function() {
 		var isTablet = window.mode.isTablet();
-		var content = [
-			isTablet ?
-				{
-					'id': 'closemobile',
-					'type': 'bigcustomtoolitem',
-					'text': _('Read mode'),
-					'command': 'closetablet',
-				} : {},
-			{
-				'id': 'view-control-codes',
-				'type': 'bigtoolitem',
-				'text': _UNO('.uno:ControlCodes', 'text'),
-				'command': '.uno:ControlCodes',
-				'accessibility': { focusBack: true, combination: 'CC', de: null }
-			},
-			{ type: 'separator', id: 'view-controlcodes-break', orientation: 'vertical' },
-			{
+
+
+		let viewZoom = 			{
 				'type': 'overflowgroup',
 				'id': 'view-zoom',
 				'name':_('Zoom'),
@@ -1884,15 +2334,65 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 						'vertical': 'true'
 					},
 				]
-			},
-			{ type: 'separator', id: 'view-zoomin-break', orientation: 'vertical' },
-			{
+			}
+		
+			let viewZoomBreak = { type: 'separator', id: 'view-zoomin-break', orientation: 'vertical' }
+
+			let compactView = 			{
 				'id': 'toggleuimode',
 				'class': 'unotoggleuimode',
 				'type': 'bigcustomtoolitem',
 				'text': _('Compact view'),
 				'accessibility': { focusBack: false, combination: 'UI', de: null }
+			}
+
+			let collapseTabs = 			{
+				'id': 'collapsenotebookbar',
+				'class': 'unocollapsenotebookbar',
+				'type': 'bigcustomtoolitem',
+				'text': _('Collapse Tabs'),
+				'accessibility': { focusBack: true, combination: 'CT', de: null }
+			}
+
+			let collapseTabsBreak = { type: 'separator', id: 'view-collapsenotebookbar-break', orientation: 'vertical' }
+
+			let darkmode = 			{
+				'id':'toggledarktheme',
+				'class': 'unotoggledarktheme',
+				'type': 'bigcustomtoolitem',
+				'text': _('Dark Mode'),
+				'accessibility': { focusBack: true, combination: 'D', de: null }
+			}
+
+
+		if(profile == "textElement"){
+			viewZoom = {}
+			viewZoomBreak = {}
+			compactView = {}
+			collapseTabs = {}
+			collapseTabsBreak = {}
+			darkmode = {}
+		}
+
+		var content = [
+			isTablet ?
+				{
+					'id': 'closemobile',
+					'type': 'bigcustomtoolitem',
+					'text': _('Read mode'),
+					'command': 'closetablet',
+				} : {},
+			{
+				'id': 'view-control-codes',
+				'type': 'bigtoolitem',
+				'text': _UNO('.uno:ControlCodes', 'text'),
+				'command': '.uno:ControlCodes',
+				'accessibility': { focusBack: true, combination: 'CC', de: null }
 			},
+			{ type: 'separator', id: 'view-controlcodes-break', orientation: 'vertical' },
+			viewZoom,
+			viewZoomBreak,
+			compactView,
 			{
 				'type': 'container',
 				'children': [
@@ -1923,21 +2423,9 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 				],
 				'vertical': 'true'
 			},
-			{
-				'id': 'collapsenotebookbar',
-				'class': 'unocollapsenotebookbar',
-				'type': 'bigcustomtoolitem',
-				'text': _('Collapse Tabs'),
-				'accessibility': { focusBack: true, combination: 'CT', de: null }
-			},
-			{ type: 'separator', id: 'view-collapsenotebookbar-break', orientation: 'vertical' },
-			{
-				'id':'toggledarktheme',
-				'class': 'unotoggledarktheme',
-				'type': 'bigcustomtoolitem',
-				'text': _('Dark Mode'),
-				'accessibility': { focusBack: true, combination: 'D', de: null }
-			},
+			collapseTabs,
+			collapseTabsBreak,
+			darkmode,
 			{
 			    'id':'invertbackground',
 			    'class': 'unoinvertbackground',
@@ -1966,8 +2454,8 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 	},
 
 	getLayoutTab: function() {
-		var content = [
-			{
+
+		let layoutPage = {
 				'type': 'overflowgroup',
 				'id': 'layout-page',
 				'name': _('Page Setup'),
@@ -1999,17 +2487,25 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 						'accessibility': { focusBack: true, combination: 'O', de: '4' }
 					}
 				]
-			},
-			{ type: 'separator', id: 'layout-pagedialog-break', orientation: 'vertical' },
-			{
-				'id': 'layout-format-columns',
-				'type': 'bigtoolitem',
-				'text': _UNO('.uno:FormatColumns', 'text'),
-				'command': '.uno:FormatColumns',
-				'accessibility': { focusBack: false, combination: 'J', de: 'HS' }
-			},
-			{ type: 'separator', id: 'layout-formatcolumns-break', orientation: 'vertical' },
-			{
+		}
+
+		let lineNumbering = 
+					{
+						'type': 'toolbox',
+						'children': [
+							{
+								'id': 'layout-line-numbering-dialog',
+								'type': 'toolitem',
+								'text': _UNO('.uno:LineNumberingDialog', 'text'),
+								'command': '.uno:LineNumberingDialog',
+								'accessibility': { focusBack: true, combination: 'LN', de: null }
+							}
+						]
+					}
+
+		let lineNumberingBreak = { type: 'separator', id: 'layout-linenumberingdialog-break', orientation: 'vertical' }
+
+		let pageBreakManualBreak = 		{
 				'type': 'container',
 				'children': [
 					{
@@ -2038,40 +2534,10 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 					}
 				],
 				'vertical': 'true'
-			},
-			{ type: 'separator', id: 'layout-insertbreak-break', orientation: 'vertical' },
-			{
-				'type': 'container',
-				'children': [
-					{
-						'type': 'toolbox',
-						'children': [
-							{
-								'id': 'layout-hyphenate',
-								'type': 'toolitem',
-								'text':  _UNO('.uno:Hyphenate', 'text'),
-								'command': '.uno:Hyphenate',
-								'accessibility': { focusBack: true,	combination: 'H', de: 'I' }
-							}
-						]
-					},
-					{
-						'type': 'toolbox',
-						'children': [
-							{
-								'id': 'layout-line-numbering-dialog',
-								'type': 'toolitem',
-								'text': _UNO('.uno:LineNumberingDialog', 'text'),
-								'command': '.uno:LineNumberingDialog',
-								'accessibility': { focusBack: true, combination: 'LN', de: null }
-							}
-						]
-					}
-				],
-				'vertical': 'true'
-			},
-			{ type: 'separator', id: 'layout-linenumberingdialog-break', orientation: 'vertical' },
-			{
+			}
+		let breakForpageBreakAndManuelBreak = { type: 'separator', id: 'layout-insertbreak-break', orientation: 'vertical' }
+
+		let titlePageAndWatermark = {
 				'type': 'container',
 				'children': [
 					{
@@ -2100,8 +2566,58 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 					}
 				],
 				'vertical': 'true'
+			}
+		
+		let titlePageAndWatermarkBreak = { type: 'separator', id: 'layout-watermark-break', orientation: 'vertical' }
+
+		if(profile == "textElement"){
+			layoutPage = {}
+			lineNumbering = {}
+			pageBreakManualBreak ={}
+			breakForpageBreakAndManuelBreak = {}
+			lineNumberingBreak = {}
+			titlePageAndWatermark = {}
+			titlePageAndWatermarkBreak = {}
+
+		}
+
+		var content = [
+			layoutPage,
+			{ type: 'separator', id: 'layout-pagedialog-break', orientation: 'vertical' },
+			{
+				'id': 'layout-format-columns',
+				'type': 'bigtoolitem',
+				'text': _UNO('.uno:FormatColumns', 'text'),
+				'command': '.uno:FormatColumns',
+				'accessibility': { focusBack: false, combination: 'J', de: 'HS' }
 			},
-			{ type: 'separator', id: 'layout-watermark-break', orientation: 'vertical' },
+			{ type: 'separator', id: 'layout-formatcolumns-break', orientation: 'vertical' },
+			
+			pageBreakManualBreak,
+			breakForpageBreakAndManuelBreak,
+			lineNumbering,
+			{
+				'type': 'container',
+				'children': [
+					{
+						'type': 'toolbox',
+						'children': [
+							{
+								'id': 'layout-hyphenate',
+								'type': 'toolitem',
+								'text':  _UNO('.uno:Hyphenate', 'text'),
+								'command': '.uno:Hyphenate',
+								'accessibility': { focusBack: true,	combination: 'H', de: 'I' }
+							}
+						]
+					},
+					lineNumbering
+				],
+				'vertical': 'true'
+			},
+			lineNumberingBreak,
+			titlePageAndWatermark,
+			titlePageAndWatermarkBreak,
 			{
 				'id': 'layout-select-all',
 				'type': 'bigtoolitem',
@@ -2345,69 +2861,22 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 		return this.getTabPage(tab.getName(), tab.getContent());
 	},
 
+
+
 	getReviewTab: function() {
 		var hideChangeTrackingControls = this._map['wopi'].HideChangeTrackingControls;
-		var content = [
-			{
-				'id': 'review-spelling-and-grammar-dialog',
-				'type': 'bigtoolitem',
-				'text': _UNO('.uno:SpellingAndGrammarDialog'),
-				'command': '.uno:SpellingAndGrammarDialog',
-				'accessibility': { focusBack: false, combination: 'SP', de: 'C' }
-			},
-			{
-				'id': 'review-thesaurus-dialog',
-				'type': 'bigtoolitem',
-				'text': _UNO('.uno:ThesaurusDialog'),
-				'command': '.uno:ThesaurusDialog',
-				'accessibility': { focusBack: false, combination: 'E', de: null }
-			},
-			{
+
+
+
+			let languageMenu = 				{
 				'id': 'LanguageMenu:LanguageMenu',
 				'type': 'menubutton',
 				'text': _UNO('.uno:LanguageMenu'),
 				'command': '.uno:LanguageMenu',
 				'accessibility': { focusBack: false, combination: 'ZL', de: null }
-			},
-			window.deeplEnabled ?
-				{
-					'id': 'review-translate',
-					'type': 'bigtoolitem',
-					'text': _UNO('.uno:Translate', 'text'),
-					'command': '.uno:Translate'
-				}: {},
-			{
-				'type': 'container',
-				'children': [
-					{
-						'type': 'toolbox',
-						'children': [
-							{
-								'id': 'review-spell-online',
-								'type': 'toolitem',
-								'text': _UNO('.uno:SpellOnline'),
-								'command': '.uno:SpellOnline',
-								'accessibility': { focusBack: true, combination: 'SO', de: null }
-							}
-						]
-					},
-					{
-						'type': 'toolbox',
-						'children': [
-							{
-								'id': 'review-word-count-dialog',
-								'type': 'toolitem',
-								'text': _UNO('.uno:WordCountDialog', 'text'),
-								'command': '.uno:WordCountDialog',
-								'accessibility': { focusBack: false, combination: 'W', de: 'W' }
-							}
-						]
-					}
-				],
-				'vertical': 'true'
-			},
-			{ type: 'separator', id: 'review-wordcountdialog-break', orientation: 'vertical' },
-						{
+			}
+
+			let comments = 			{
 				'type': 'overflowgroup',
 				'id': 'review-comments',
 				'name':_('Comments'),
@@ -2480,9 +2949,11 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 						'vertical': 'true'
 					},
 				]
-			},
-			hideChangeTrackingControls ? {} : { type: 'separator', id: 'review-deletecomment-break', orientation: 'vertical' },
-			hideChangeTrackingControls ? {} : {
+			}
+
+			let commentsBreak = { type: 'separator', id: 'review-deletecomment-break', orientation: 'vertical' }
+
+			let tracking = {
 				'type': 'overflowgroup',
 				'id': 'review-tracking',
 				'name':_('Tracking'),
@@ -2580,8 +3051,74 @@ window.L.Control.NotebookbarWriter = window.L.Control.Notebookbar.extend({
 						'vertical': 'true'
 					},
 				]
+			}
+
+			let trackingBreak = { type: 'separator', id: 'review-accepttrackedchanges-break', orientation: 'vertical' }
+			if(profile == "textElement"){
+				languageMenu = {}
+				comments = {}
+				commentsBreak ={}
+				tracking = {}
+				trackingBreak = {}
+			}
+		var content = [
+			{
+				'id': 'review-spelling-and-grammar-dialog',
+				'type': 'bigtoolitem',
+				'text': _UNO('.uno:SpellingAndGrammarDialog'),
+				'command': '.uno:SpellingAndGrammarDialog',
+				'accessibility': { focusBack: false, combination: 'SP', de: 'C' }
 			},
-			{ type: 'separator', id: 'review-accepttrackedchanges-break', orientation: 'vertical' },
+			{
+				'id': 'review-thesaurus-dialog',
+				'type': 'bigtoolitem',
+				'text': _UNO('.uno:ThesaurusDialog'),
+				'command': '.uno:ThesaurusDialog',
+				'accessibility': { focusBack: false, combination: 'E', de: null }
+			},
+			languageMenu,
+			window.deeplEnabled ?
+				{
+					'id': 'review-translate',
+					'type': 'bigtoolitem',
+					'text': _UNO('.uno:Translate', 'text'),
+					'command': '.uno:Translate'
+				}: {},
+			{
+				'type': 'container',
+				'children': [
+					{
+						'type': 'toolbox',
+						'children': [
+							{
+								'id': 'review-spell-online',
+								'type': 'toolitem',
+								'text': _UNO('.uno:SpellOnline'),
+								'command': '.uno:SpellOnline',
+								'accessibility': { focusBack: true, combination: 'SO', de: null }
+							}
+						]
+					},
+					{
+						'type': 'toolbox',
+						'children': [
+							{
+								'id': 'review-word-count-dialog',
+								'type': 'toolitem',
+								'text': _UNO('.uno:WordCountDialog', 'text'),
+								'command': '.uno:WordCountDialog',
+								'accessibility': { focusBack: false, combination: 'W', de: 'W' }
+							}
+						]
+					}
+				],
+				'vertical': 'true'
+			},
+			{ type: 'separator', id: 'review-wordcountdialog-break', orientation: 'vertical' },
+			comments,
+			hideChangeTrackingControls ? {} : commentsBreak,
+			hideChangeTrackingControls ? {} : tracking,
+			trackingBreak,
 			{
 				'id': 'review-accessibility-check',
 				'class': 'unoAccessibilityCheck',

@@ -1,0 +1,343 @@
+make  all-recursive
+make[1]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online“ wird betreten
+Making all in .
+make[2]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online“ wird betreten
+  CXX      wsd/coolwsd-inproc.o
+  CXX      net/clientnb.o
+  CXX      tools/Connect.o
+  CXX      tools/KitClient.o
+  CXX      tools/map.o
+  CXX      tools/Benchmark.o
+  CXX      tools/WebSocketDump.o
+  MKDIRP   /home/escriba/collaboraOnline/collabora-online/jails
+  MKDIRP   /home/escriba/collaboraOnline/collabora-online/cache
+  CXX      kit/ChildSession.o
+  CXX      kit/ForKit.o
+  CXX      kit/Kit.o
+  CXX      kit/KitWebSocket.o
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'shrinkpack@1.0.0-alpha',
+npm WARN EBADENGINE   required: { node: '>=4.0', npm: '<=5.8.0' },
+npm WARN EBADENGINE   current: { node: 'v18.19.1', npm: '9.2.0' }
+npm WARN EBADENGINE }
+  CXX      common/FileUtil.o
+  CXX      common/FileUtil-unix.o
+  CXX      common/JailUtil.o
+  CXX      common/Log.o
+  CXX      common/Protocol.o
+npm WARN deprecated osenv@0.1.5: This package is no longer supported.
+npm WARN deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm WARN deprecated move-concurrently@1.0.1: This package is no longer supported.
+npm WARN deprecated lock-verify@2.2.2: This package is no longer supported.
+npm WARN deprecated source-map-url@0.4.1: See https://github.com/lydell/source-map-url#deprecated
+npm WARN deprecated @stylelint/postcss-markdown@0.36.2: Use the original unforked package instead: postcss-markdown
+npm WARN deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+npm WARN deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+npm WARN deprecated figgy-pudding@3.5.2: This module is no longer supported.
+npm WARN deprecated urix@0.1.0: Please see https://github.com/lydell/urix#deprecated
+npm WARN deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+npm WARN deprecated rimraf@2.6.3: Rimraf versions prior to v4 are no longer supported
+npm WARN deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+npm WARN deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+npm WARN deprecated npmlog@4.1.2: This package is no longer supported.
+npm WARN deprecated find-npm-prefix@1.0.2: This package is no longer supported.
+npm WARN deprecated copy-concurrently@1.0.5: This package is no longer supported.
+npm WARN deprecated abab@2.0.6: Use your platform's native atob() and btoa() methods instead
+npm WARN deprecated resolve-url@0.2.1: https://github.com/lydell/resolve-url#deprecated
+npm WARN deprecated debug@4.2.0: Debug versions >=3.2.0 <3.2.7 || >=4 <4.3.1 have a low-severity ReDos regression when used in a Node.js environment. It is recommended you upgrade to 3.2.7 or 4.3.1. (https://github.com/visionmedia/debug/issues/797)
+npm WARN deprecated are-we-there-yet@1.1.7: This package is no longer supported.
+npm WARN deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+npm WARN deprecated domexception@2.0.1: Use your platform's native DOMException instead
+npm WARN deprecated w3c-hr-time@1.0.2: Use your platform's native performance.now() and performance.timeOrigin.
+npm WARN deprecated source-map-resolve@0.5.3: See https://github.com/lydell/source-map-resolve#deprecated
+npm WARN deprecated glob@7.1.6: Glob versions prior to v9 are no longer supported
+npm WARN deprecated fs-write-stream-atomic@1.0.10: This package is no longer supported.
+npm WARN deprecated socks@1.1.10: If using 2.x branch, please upgrade to at least 2.1.6 to avoid a serious bug with socket data flow and an import issue introduced in 2.1.0
+  CXX      common/StringVector.o
+npm WARN deprecated node-fetch-npm@2.0.4: This module is not used anymore, npm uses minipass-fetch for its fetch implementation now
+npm WARN deprecated @stylelint/postcss-css-in-js@0.37.3: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+npm WARN deprecated gauge@2.7.4: This package is no longer supported.
+  CXX      common/Session.o
+  CXX      common/Seccomp.o
+  CXX      common/MobileApp.o
+  CXX      common/RegexUtil.o
+  CXX      common/SigUtil-server.o
+  CXX      common/SpookyV2.o
+  CXX      common/TraceEvent.o
+  CXX      common/Unit.o
+npm WARN deprecated eslint@7.0.0: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+  CXX      common/Unit-server.o
+  CXX      common/Uri.o
+  CXX      common/Util.o
+  CXX      common/Util-server.o
+  CXX      common/Util-unix.o
+  CXX      common/ConfigUtil.o
+  CXX      common/Authorization.o
+  CXX      common/CommandControl.o
+  CXX      common/Simd.o
+  CXX      common/CoolMount.o
+
+added 913 packages, and audited 914 packages in 38s
+
+123 packages are looking for funding
+  run `npm fund` for details
+
+52 vulnerabilities (6 low, 13 moderate, 27 high, 6 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+  CXX      kit/KitQueue.o
+  CXX      kit/LogUI.o
+  CXX      net/DelaySocket.o
+  CXX      net/HttpRequest.o
+  CXX      net/HttpHelper.o
+  CXX      net/NetUtil.o
+  CXX      net/Socket.o
+  CXX      wsd/Exceptions.o
+  CXX      net/Ssl.o
+  CXX      kit/forkit-main.o
+  CC       kit/libsimd_a-DeltaSimd.o
+  CXX      tools/mount.o
+  CXX      tools/coolstress-Stress.o
+  CXX      common/coolstress-DummyTraceEventEmitter.o
+  CXX      common/coolstress-FileUtil.o
+  CXX      common/coolstress-FileUtil-unix.o
+  CXX      common/coolstress-JailUtil.o
+  CXX      common/coolstress-Log.o
+  CXX      common/coolstress-Protocol.o
+  CXX      common/coolstress-StringVector.o
+  CXX      common/coolstress-Session.o
+  CXX      common/coolstress-Seccomp.o
+  CXX      common/coolstress-MobileApp.o
+  CXX      common/coolstress-RegexUtil.o
+  CXX      common/coolstress-SigUtil-server.o
+  CXX      common/coolstress-SpookyV2.o
+  CXX      common/coolstress-TraceEvent.o
+  CXX      common/coolstress-Unit.o
+  CXX      common/coolstress-Unit-server.o
+  CXX      common/coolstress-Uri.o
+  CXX      common/coolstress-Util.o
+  CXX      common/coolstress-Util-server.o
+  CXX      common/coolstress-Util-unix.o
+  CXX      common/coolstress-ConfigUtil.o
+  CXX      common/coolstress-Authorization.o
+  CXX      common/coolstress-CommandControl.o
+  CXX      common/coolstress-Simd.o
+  CXX      common/coolstress-CoolMount.o
+  CXX      kit/coolstress-KitQueue.o
+  CXX      kit/coolstress-LogUI.o
+  CXX      net/coolstress-DelaySocket.o
+  CXX      net/coolstress-HttpRequest.o
+  CXX      net/coolstress-HttpHelper.o
+  CXX      net/coolstress-NetUtil.o
+  CXX      net/coolstress-Socket.o
+  CXX      wsd/coolstress-Exceptions.o
+  CXX      net/coolstress-Ssl.o
+  CXX      tools/Tool.o
+  CXX      tools/Config.o
+  CXX      tools/ConfigMigrationAssistant.o
+  CXX      common/Crypto.o
+  CXX      common/DummyTraceEventEmitter.o
+  CXX      wsd/Admin.o
+  CXX      wsd/AdminModel.o
+  CXX      wsd/Auth.o
+  CXX      wsd/CacheUtil.o
+  CXX      wsd/COOLWSD.o
+  CXX      wsd/dumpWsdState.o
+  CXX      wsd/ClientRequestDispatcher.o
+  CXX      wsd/ClientSession.o
+  CXX      wsd/DocumentBroker.o
+  CXX      wsd/FileServer.o
+  CXX      wsd/FileServerUtil.o
+  CXX      wsd/HostUtil.o
+  CXX      wsd/ProofKey.o
+  CXX      wsd/ProxyProtocol.o
+  CXX      wsd/ProxyRequestHandler.o
+  CXX      wsd/QuarantineUtil.o
+  CXX      wsd/RemoteConfig.o
+  CXX      wsd/RequestDetails.o
+  CXX      wsd/RequestVettingStation.o
+  CXX      wsd/ServerAuditUtil.o
+  CXX      wsd/SlideCache.o
+  CXX      wsd/SpecialBrokers.o
+  CXX      wsd/Storage.o
+  CXX      wsd/TileCache.o
+  CXX      wsd/wopi/CheckFileInfo.o
+  CXX      wsd/wopi/StorageConnectionManager.o
+  CXX      wsd/wopi/WopiProxy.o
+  CXX      wsd/wopi/WopiStorage.o
+  CXX      wsd/coolwsd-fork.o
+  CXXLD    clientnb
+  CXXLD    connect
+  CXXLD    lokitclient
+  CXXLD    coolmap
+  CXXLD    coolsocketdump
+  AR       libsimd.a
+ar: `u' Adressmodifizierer wurde ignoriert weil `D' Standard ist (siehe `U')
+  CXXLD    coolmount
+  CXXLD    coolstress
+  CXXLD    coolconvert
+  CXXLD    coolconfig
+  CXXLD    coolbench
+  CXXLD    coolforkit-caps
+  CXXLD    coolforkit-ns
+  SBOM     collabora-online-sbom.spdx.json
+  CXXLD    coolwsd
+  CXXLD    coolwsd-inproc
+if test -s ./coolwsd -a -x ./coolwsd; then echo "Cleaning up..." && ./coolwsd --disable-cool-user-checking --cleanup --o:logging.level=trace || rm -f ./coolwsd; fi
+Cleaning up...
+if test "z/home/escriba/collaboraOnline/collabora-online/systemplate" != "z"; then \
+	chmod u+w -R --silent "/home/escriba/collaboraOnline/collabora-online/systemplate"; \
+	(rm -rf "/home/escriba/collaboraOnline/collabora-online/systemplate" || \
+		echo "WARNING: failed to remove the systemplate") && \
+	./coolwsd-systemplate-setup "/home/escriba/collaboraOnline/collabora-online/systemplate" "/home/escriba/LibreOffice/instdir" && \
+	touch /home/escriba/collaboraOnline/collabora-online/systemplate/system_stamp; \
+fi
+21768 Blöcke
+./coolwsd-systemplate-setup: Copying development users's fonts into systemplate
+make[2]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online“ wird verlassen
+Making all in browser
+make[2]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/browser“ wird betreten
+make  all-recursive
+make[3]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/browser“ wird betreten
+Making all in .
+make[4]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/browser“ wird betreten
+  ESLINT   /home/escriba/collaboraOnline/collabora-online/browser/debug/admin-src.js
+  PRETTIER /home/escriba/collaboraOnline/collabora-online/browser/debug/admin-src.js
+  STYLELINT dist/bundle.css
+  TSC      tscompile.done
+  TSC      tscompile.done
+- Looking for strict files...
+🎯 Found 253 strict files
+- Compiling with strict mode...
+🎉 All files passed
+  M4       dist/src/layer/tile/TileWorker.js
+  UNOCOMMANDS  /home/escriba/collaboraOnline/collabora-online/browser/debug/cool-src.js
+Checking for obsolete JS build intermediates in this makefile... clean
+  ESLINT   /home/escriba/collaboraOnline/collabora-online/browser/debug/cool-src.js
+  PRETTIER /home/escriba/collaboraOnline/collabora-online/browser/debug/cool-src.js
+Bundling cool...
+  ECHO     /home/escriba/collaboraOnline/collabora-online/browser/debug/COOL_JS.m4.jslist
+  CMP      /home/escriba/collaboraOnline/collabora-online/browser/debug/COOL_JS.m4.jslist
+  M4       dist/cool.html
+build cool completed
+cp -a  "./../cypress_test/data/multiuser/cypress-multiuser.html" "./dist/cypress-multiuser.html"
+Added HTML file for multiuser tests
+make[4]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/browser“ wird verlassen
+Making all in l10n
+make[4]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/browser/l10n“ wird betreten
+make[4]: Für das Ziel „all“ ist nichts zu tun.
+make[4]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/browser/l10n“ wird verlassen
+Making all in images
+make[4]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/browser/images“ wird betreten
+make[4]: Für das Ziel „all“ ist nichts zu tun.
+make[4]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/browser/images“ wird verlassen
+make[3]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/browser“ wird verlassen
+make[2]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/browser“ wird verlassen
+Making all in test
+make[2]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/test“ wird betreten
+  CXX      fakesockettest-fakesockettest.o
+  CXX      ../net/fakesockettest-FakeSocket.o
+  CXX      ../common/fakesockettest-DummyTraceEventEmitter.o
+  CXX      ../common/fakesockettest-Log.o
+  CXX      ../common/fakesockettest-Util.o
+  CXX      ../common/fakesockettest-Util-server.o
+  CXX      ../common/fakesockettest-Util-unix.o
+  CXX      unittest-KitQueueTests.o
+  CXX      unittest-RequestDetailsTests.o
+  CXX      unittest-StringVectorTests.o
+  CXX      unittest-FileServeWhiteBoxTests.o
+  CXX      unittest-NetUtilWhiteBoxTests.o
+  CXX      unittest-WhiteBoxTests.o
+  CXX      unittest-HttpWhiteBoxTests.o
+  CXX      unittest-DeltaTests.o
+  CXX      unittest-UtilTests.o
+  CXX      unittest-WopiProofTests.o
+  CXX      unittest-UriTests.o
+  CXX      ../kit/unittest-Kit.o
+  CXX      ../kit/unittest-KitWebSocket.o
+  CXX      ../kit/unittest-TestStubs.o
+  CXX      ../wsd/unittest-FileServerUtil.o
+  CXX      ../wsd/unittest-ProofKey.o
+  CXX      ../wsd/unittest-RequestDetails.o
+  CXX      ../wsd/unittest-TileCache.o
+  CXX      ../common/unittest-Authorization.o
+  CXX      ../common/unittest-ConfigUtil.o
+  CXX      ../common/unittest-DummyTraceEventEmitter.o
+  CXX      ../common/unittest-FileUtil.o
+  CXX      ../common/unittest-FileUtil-unix.o
+  CXX      ../common/unittest-Log.o
+  CXX      ../common/unittest-Protocol.o
+  CXX      ../common/unittest-RegexUtil.o
+  CXX      ../common/unittest-Session.o
+  CXX      ../common/unittest-SigUtil-server.o
+  CXX      ../common/unittest-Simd.o
+  CXX      ../common/unittest-SpookyV2.o
+  CXX      ../common/unittest-StringVector.o
+  CXX      ../common/unittest-TraceEvent.o
+  CXX      ../common/unittest-Unit.o
+  CXX      ../common/unittest-Unit-server.o
+  CXX      ../common/unittest-Uri.o
+  CXX      ../common/unittest-Util-server.o
+  CXX      ../common/unittest-Util-unix.o
+  CXX      ../common/unittest-Util.o
+  CXX      ../kit/unittest-KitQueue.o
+  CXX      ../kit/unittest-LogUI.o
+  CXX      ../wsd/unittest-Exceptions.o
+  CXX      ../net/unittest-HttpRequest.o
+  CXX      ../net/unittest-Socket.o
+  CXX      ../net/unittest-NetUtil.o
+  CXX      ../wsd/unittest-Auth.o
+  CXX      ../wsd/unittest-TestStubs.o
+  CXX      unittest-test.o
+  CXX      ../net/unittest-Ssl.o
+  CXX      ../common/unithttplib-Authorization.o
+  CXX      ../common/unithttplib-ConfigUtil.o
+  CXX      ../common/unithttplib-DummyTraceEventEmitter.o
+  CXX      ../common/unithttplib-FileUtil.o
+  CXX      ../common/unithttplib-FileUtil-unix.o
+  CXX      ../common/unithttplib-Log.o
+  CXX      ../common/unithttplib-Protocol.o
+  CXX      ../common/unithttplib-RegexUtil.o
+  CXX      ../common/unithttplib-Session.o
+  CXX      ../common/unithttplib-SigUtil-server.o
+  CXX      ../common/unithttplib-Simd.o
+  CXX      ../common/unithttplib-SpookyV2.o
+  CXX      ../common/unithttplib-StringVector.o
+  CXX      ../common/unithttplib-TraceEvent.o
+  CXX      ../common/unithttplib-Unit.o
+  CXX      ../common/unithttplib-Unit-server.o
+  CXX      ../common/unithttplib-Uri.o
+  CXX      ../common/unithttplib-Util-server.o
+  CXX      ../common/unithttplib-Util-unix.o
+  CXX      ../common/unithttplib-Util.o
+  CXX      ../kit/unithttplib-KitQueue.o
+  CXX      ../kit/unithttplib-LogUI.o
+  CXX      ../wsd/unithttplib-Exceptions.o
+  CXX      ../net/unithttplib-HttpRequest.o
+  CXX      ../net/unithttplib-Socket.o
+  CXX      ../net/unithttplib-NetUtil.o
+  CXX      ../wsd/unithttplib-Auth.o
+  CXX      unithttplib-test.o
+  CXX      unithttplib-HttpRequestTests.o
+  CXX      ../net/unithttplib-Ssl.o
+  CXXLD    fakesockettest
+  CXXLD    unithttplib
+  CXXLD    unittest
+
+Running build-time unit tests.  For more thorough testing, please run 'make check'.
+Test output is in /home/escriba/collaboraOnline/collabora-online/test/test.log and is displayed on failure.
+
+Done test all-local
+Cleaning up...
+make[2]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/test“ wird verlassen
+Making all in cypress_test
+make[2]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/cypress_test“ wird betreten
+make[2]: Für das Ziel „all“ ist nichts zu tun.
+make[2]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online/cypress_test“ wird verlassen
+make[1]: Verzeichnis „/home/escriba/collaboraOnline/collabora-online“ wird verlassen

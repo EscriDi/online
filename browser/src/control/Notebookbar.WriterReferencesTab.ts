@@ -34,6 +34,32 @@ class WriterReferencesTab implements NotebookbarTab {
 
 	/* ids have to match transition pane ids from the .ui in the core */
 	public getContent(): NotebookbarTabContent {
+		let crossRefrences = 					{
+						type: 'toolbox',
+						children: [
+							{
+								id: 'references-insert-reference-field',
+								type: 'toolitem',
+								text: _UNO('.uno:InsertReferenceField', 'text'),
+								command: '.uno:InsertReferenceField',
+								accessibility: {
+									focusBack: false,
+									combination: 'IR',
+									de: null,
+								},
+							} as ToolItemWidgetJSON,
+						],
+					}
+
+		const profile:string = getProfile();
+
+		if(profile=="textElement"){
+			crossRefrences = {	type: 'toolbox',
+						children: [
+							{
+							} as ToolItemWidgetJSON,
+						],}
+		}
 		let content = [
 			{
 				type: 'overflowgroup',
@@ -166,22 +192,7 @@ class WriterReferencesTab implements NotebookbarTab {
 							} as ToolItemWidgetJSON,
 						],
 					},
-					{
-						type: 'toolbox',
-						children: [
-							{
-								id: 'references-insert-reference-field',
-								type: 'toolitem',
-								text: _UNO('.uno:InsertReferenceField', 'text'),
-								command: '.uno:InsertReferenceField',
-								accessibility: {
-									focusBack: false,
-									combination: 'IR',
-									de: null,
-								},
-							} as ToolItemWidgetJSON,
-						],
-					},
+					crossRefrences,
 				],
 				vertical: 'true',
 			},

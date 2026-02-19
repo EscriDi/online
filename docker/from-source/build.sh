@@ -28,7 +28,8 @@ fi;
 echo "Building core branch '$CORE_BRANCH'"
 
 if [ -z "$COLLABORA_ONLINE_REPO" ]; then
-  COLLABORA_ONLINE_REPO="https://github.com/CollaboraOnline/online.git"
+ # escriba edit --> original -->   COLLABORA_ONLINE_REPO="https://github.com/CollaboraOnline/online.git"
+  COLLABORA_ONLINE_REPO=https://github.com/EscriDi/online.git
 fi;
 if [ -z "$COLLABORA_ONLINE_BRANCH" ]; then
   COLLABORA_ONLINE_BRANCH="master"
@@ -90,7 +91,9 @@ fi
 
 # online repo
 if test ! -d online ; then
-  git clone --depth=1 "$COLLABORA_ONLINE_REPO" online || exit 1
+# escriba edit --> original -->  git clone --depth=1 "$COLLABORA_ONLINE_REPO" online || exit 1
+git clone "$COLLABORA_ONLINE_REPO" online
+
 fi
 
 ( cd online && git fetch --all && git checkout -f $COLLABORA_ONLINE_BRANCH && git clean -f -d && git pull -r ) || exit 1
